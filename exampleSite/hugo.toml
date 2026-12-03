@@ -135,9 +135,10 @@ customRemoteJS = []
 #   "https://www.google-analytics.com",
 #   "https://cdn.jsdelivr.net/",
 # ]
-# prefetchsrc = ["'self'"]
 # # connect-src directive – defines valid targets for to XMLHttpRequest (AJAX), WebSockets or EventSource
 # connectsrc = ["'self'", "https://www.google-analytics.com"]
+# # any other directive can be added by its name
+# "require-trusted-types-for" = ["'script'"]
 
 [taxonomies]
 category = "categories"

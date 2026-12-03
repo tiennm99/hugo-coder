@@ -1,1 +1,38 @@
-{{ printf `<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content; default-src 'self'; child-src %s; font-src %s; form-action %s; frame-src %s; img-src %s; object-src %s; style-src %s; script-src %s; connect-src %s;">` (delimit .Site.Params.csp.childsrc " ") (delimit .Site.Params.csp.fontsrc " ") (delimit .Site.Params.csp.formaction " ") (delimit .Site.Params.csp.framesrc " ") (delimit .Site.Params.csp.imgsrc " ") (delimit .Site.Params.csp.objectsrc " ") (delimit .Site.Params.csp.stylesrc " ") (delimit .Site.Params.csp.scriptsrc " ") (delimit .Site.Params.csp.connectsrc " ") | safeHTML }}
+{{- /* Short names kept for older configs, mapped to their CSP directive. */ -}}
+{{- $aliases := dict
+  "childsrc" "child-src"
+  "fontsrc" "font-src"
+  "formaction" "form-action"
+  "framesrc" "frame-src"
+  "imgsrc" "img-src"
+  "objectsrc" "object-src"
+  "stylesrc" "style-src"
+  "scriptsrc" "script-src"
+  "connectsrc" "connect-src"
+-}}
+{{- $scratch := newScratch -}}
+{{- $scratch.Set "policy" dict -}}
+{{- range $key, $values := .Site.Params.csp -}}
+  {{- /* prefetch-src was removed from CSP; skip the old key so it is not emitted. */ -}}
+  {{- if ne $key "prefetchsrc" -}}
+    {{- $scratch.SetInMap "policy" (index $aliases $key | default $key) $values -}}
+  {{- end -}}
+{{- end -}}
+{{- $policy := $scratch.Get "policy" -}}
+{{- $directives := slice -}}
+{{- range slice "upgrade-insecure-requests" "block-all-mixed-content" -}}
+  {{- if not (isset $policy .) -}}
+    {{- $directives = $directives | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if not (isset $policy "default-src") -}}
+  {{- $directives = $directives | append "default-src 'self'" -}}
+{{- end -}}
+{{- range $name, $values := $policy -}}
+  {{- $value := $values -}}
+  {{- if reflect.IsSlice $values -}}
+    {{- $value = delimit $values " " -}}
+  {{- end -}}
+  {{- $directives = $directives | append (trim (printf "%s %s" $name $value) " ") -}}
+{{- end -}}
+{{ printf `<meta http-equiv="Content-Security-Policy" content="%s;">` (delimit $directives "; ") | safeHTML }}

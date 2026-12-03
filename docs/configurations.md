@@ -219,19 +219,27 @@ An example:
 
 ### CSP
 
-CSP stands for [Content Security Policy](https://developers.google.com/web/fundamentals/security/csp). These configurations are optional. To use them you will need to set all the following required parameters. See [here](https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_wide_variety_of_resources) for reference.
+CSP stands for [Content Security Policy](https://developers.google.com/web/fundamentals/security/csp). These configurations are optional. When `[params.csp]` is set, the theme adds a CSP `<meta>` tag built from its keys. See [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) for the list of directives.
 
-| Configuration  | Type        | Required | Description | Example                         |
-| -------------- | ----------- | -------- | ----------- | ------------------------------- |
-| childsrc       | string list | Yes      |             | `["'self'"]`                    |
-| fontsrc        | string list | Yes      |             | `["'self'"]`                    |
-| formaction     | string list | Yes      |             | `["'self'"]`                    |
-| framesrc       | string list | Yes      |             | `["'self'"]`                    |
-| imgsrc         | string list | Yes      |             | `["'self'"]`                    |
-| objectsrc      | string list | Yes      |             | `["'self'"]`                    |
-| stylesrc       | string list | Yes      |             | `["'self'"]`                    |
-| scriptsrc      | string list | Yes      |             | `["'self'"]`                    |
-| connectsrc     | string list | Yes      |             | `["'self'"]`                    |
+Each key is a directive name and its value is a list of sources. Any directive can be used, for example `"require-trusted-types-for" = ["'script'"]`. Quote keys that contain a hyphen. An empty list adds the directive with no value, for example `"upgrade-insecure-requests" = []`.
+
+The policy always starts with `upgrade-insecure-requests`, `block-all-mixed-content` and `default-src 'self'`, unless you set that directive yourself.
+
+These short names are still supported and map to their directive:
+
+| Configuration  | Directive   | Type        | Required | Example                         |
+| -------------- | ----------- | ----------- | -------- | ------------------------------- |
+| childsrc       | child-src   | string list | No       | `["'self'"]`                    |
+| fontsrc        | font-src    | string list | No       | `["'self'"]`                    |
+| formaction     | form-action | string list | No       | `["'self'"]`                    |
+| framesrc       | frame-src   | string list | No       | `["'self'"]`                    |
+| imgsrc         | img-src     | string list | No       | `["'self'"]`                    |
+| objectsrc      | object-src  | string list | No       | `["'self'"]`                    |
+| stylesrc       | style-src   | string list | No       | `["'self'"]`                    |
+| scriptsrc      | script-src  | string list | No       | `["'self'"]`                    |
+| connectsrc     | connect-src | string list | No       | `["'self'"]`                    |
+
+Browsers ignore `frame-ancestors`, `report-uri` and `sandbox` when the policy is set in a `<meta>` tag.
 
 An example:
 
@@ -260,6 +268,8 @@ An example:
   ]
   # connect-src directive – defines valid targets for XMLHttpRequest (AJAX), WebSockets or EventSource
   connectsrc = ["'self'"]
+  # any other directive can be added by its name
+  "require-trusted-types-for" = ["'script'"]
 ```
 
 ## Complete Example
