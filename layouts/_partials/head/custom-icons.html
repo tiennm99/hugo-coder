@@ -1,9 +1,16 @@
-<link rel="icon" type="image/svg+xml" href="{{ .Site.Params.faviconSVG | default "/images/favicon.svg" | relURL }}" sizes="any">
-<link rel="icon" type="image/png" href="{{ .Site.Params.favicon_32 | default "/images/favicon-32x32.png" | relURL }}" sizes="32x32">
-<link rel="icon" type="image/png" href="{{ .Site.Params.favicon_16 | default "/images/favicon-16x16.png" | relURL }}" sizes="16x16">
+{{- $params := .Site.Params -}}
+{{- $faviconSVG := cond (isset $params "faviconsvg") $params.faviconSVG "/images/favicon.svg" -}}
+{{- $favicon32 := cond (isset $params "favicon_32") $params.favicon_32 "/images/favicon-32x32.png" -}}
+{{- $favicon16 := cond (isset $params "favicon_16") $params.favicon_16 "/images/favicon-16x16.png" -}}
+{{- $touchIcon := cond (isset $params "touchicon") $params.touchicon "/images/apple-touch-icon.png" -}}
+{{- $manifest := cond (isset $params "manifest") $params.manifest "/site.webmanifest" -}}
+{{- $maskIcon := cond (isset $params "mask_icon") $params.mask_icon "/images/safari-pinned-tab.svg" -}}
+{{ with $faviconSVG }}<link rel="icon" type="image/svg+xml" href="{{ . | relURL }}" sizes="any">{{ end }}
+{{ with $favicon32 }}<link rel="icon" type="image/png" href="{{ . | relURL }}" sizes="32x32">{{ end }}
+{{ with $favicon16 }}<link rel="icon" type="image/png" href="{{ . | relURL }}" sizes="16x16">{{ end }}
 
-<link rel="apple-touch-icon" href="{{ .Site.Params.touchicon | default "/images/apple-touch-icon.png" | relURL }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.Params.touchicon | default "/images/apple-touch-icon.png" | relURL }}">
+{{ with $touchIcon }}<link rel="apple-touch-icon" href="{{ . | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ . | relURL }}">{{ end }}
 
-<link rel="manifest" href="{{ .Site.Params.manifest | default "/site.webmanifest" | relURL }}">
-<link rel="mask-icon" href="{{ .Site.Params.mask_icon | default "/images/safari-pinned-tab.svg" | relURL }}" color="{{ .Site.Params.mask_icon_color | default "#5bbad5" }}">
+{{ with $manifest }}<link rel="manifest" href="{{ . | relURL }}">{{ end }}
+{{ with $maskIcon }}<link rel="mask-icon" href="{{ . | relURL }}" color="{{ $params.mask_icon_color | default "#5bbad5" }}">{{ end }}

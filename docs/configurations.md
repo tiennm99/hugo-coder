@@ -139,6 +139,7 @@ These are all the parameters used by `hugo-coder` theme.
 | favicon_32              | string | No       | Custom path to a 32x32 favicon.                                          | `"/img/favicon-32x32.png"`        | `"/img/favicon-32x32.png"`                        |
 | favicon_16              | string | No       | Custom path to a 16x16 favicon.                                          | `"/img/favicon-16x16.png"`        | `"/img/favicon-16x16.png"`                        |
 | touchIcon               | string | No       | Custom path to an apple-touch-icon                                       | `"/images/apple-touch-icon.png"`  | `"/images/apple-touch-icon.png"`                  |
+| manifest                | string | No       | Custom path to a web app manifest                                        | `"/site.webmanifest"`             | `"/site.webmanifest"`                             |
 | mask_icon               | string | No       | Custom path to a mask-icon                                               | `"/images/safari-pinned-tab.svg"` | `"/images/safari-pinned-tab.svg"`                 |
 | mask_icon_color         | string | No       | Custom color for mask-icon color                                         | `"#5bbad5"`                       | `"#5bbad5"`                                       |
 | since                   | string | No       | Date shown in the footer before now year                                 |                                   | `"2020"`                                          |
@@ -156,6 +157,8 @@ These are all the parameters used by `hugo-coder` theme.
 | enableTwemoji           | bool   | No       | Adds support for Twemoji                                                 | `false`                           | `true` or `false`                                 |
 | disableDefaultJsScripts | bool   | No       | If true, disables default js scripts (coder.js)                          | `false`                           | `true` or `false`                                 |
 | HeadTitle               | string | No       | When configured, it overrides the `<title>` tag with the provided string | ""                                | `"My custom title"`                               |
+
+The favicon, touch icon, manifest and mask icon tags use their default path when the parameter is not set. Set the parameter to `""` or `false` to leave that tag out, for example when your site has no `favicon.svg`.
 
 
 ### Social Icons Configuration
