@@ -40,3 +40,11 @@ Hugo ships with several [Built-in Shortcodes](https://gohugo.io/content-manageme
 ## Vimeo Simple Shortcode
 
 {{< vimeo_simple 48912912 >}}
+
+<br>
+
+---
+
+## Figure Shortcode
+
+{{< figure src="/images/N90.jpg" alt="Newly formed stars in the N90 star-forming region" caption="An image with a caption, rendered by Hugo's built-in figure shortcode." >}}

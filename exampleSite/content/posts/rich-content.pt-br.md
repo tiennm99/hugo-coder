@@ -40,3 +40,11 @@ O Hugo vem com vários [Shortcodes Internos](https://gohugo.io/content-managemen
 ## Shortcode simples do Vimeo
 
 {{< vimeo_simple 48912912 >}}
+
+<br>
+
+---
+
+## Shortcode de figura
+
+{{< figure src="/images/N90.jpg" alt="Estrelas recém-formadas na região de formação estelar N90" caption="Uma imagem com legenda, gerada pelo shortcode figure interno do Hugo." >}}
