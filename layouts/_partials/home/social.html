@@ -1,4 +1,8 @@
-{{ with .Site.Params.social }}
+{{ $links := .Site.Params.socialLinks -}}
+{{ if and (not $links) (reflect.IsSlice .Site.Params.social) -}}
+  {{ $links = .Site.Params.social -}}
+{{ end -}}
+{{ with $links }}
 <ul>
   {{ range sort . "weight" }}
     {{ if .icon }}

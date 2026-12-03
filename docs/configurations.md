@@ -173,21 +173,29 @@ Social Icons are optional. To use them you will need to set at least all the fol
 An example:
 
 ```toml
-[[params.social]]
+[[params.socialLinks]]
   name = "Github"
   icon = "fa-brands fa-github fa-2x"
   weight = 1
   url = "https://github.com/johndoe/"
-[[params.social]]
+[[params.socialLinks]]
   name = "Gitlab"
   icon = "fa-brands fa-gitlab fa-2x"
   weight = 2
   url = "https://gitlab.com/johndoe/"
-[[params.social]]
+[[params.socialLinks]]
   name = "Twitter"
   icon = "fa-brands fa-x-twitter fa-2x"
   weight = 3
   url = "https://twitter.com/johndoe/"
+```
+
+The old `[[params.social]]` list still works when `params.socialLinks` is not set. Hugo's built-in Open Graph and Twitter Cards templates read `params.social` as a map, so you can use it for their values:
+
+```toml
+[params.social]
+  facebook_app_id = "123456789"
+  twitter = "johndoe"
 ```
 
 ### Menu Items Configurations
@@ -314,17 +322,17 @@ style = "github-dark"
   author = "authors"
 
 # Social links
-[[params.social]]
+[[params.socialLinks]]
   name = "Github"
   icon = "fa-brands fa-github fa-2x"
   weight = 1
   url = "https://github.com/johndoe/"
-[[params.social]]
+[[params.socialLinks]]
   name = "Gitlab"
   icon = "fa-brands fa-gitlab fa-2x"
   weight = 2
   url = "https://gitlab.com/johndoe/"
-[[params.social]]
+[[params.socialLinks]]
   name = "Twitter"
   icon = "fa-brands fa-x-twitter fa-2x"
   weight = 3
