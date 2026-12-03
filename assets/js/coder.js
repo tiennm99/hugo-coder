@@ -12,10 +12,17 @@ if (localStorage.getItem("colorscheme")) {
 }
 
 if (darkModeToggle) {
-    darkModeToggle.addEventListener('click', () => {
+    const toggleTheme = () => {
         let theme = body.classList.contains("colorscheme-dark") ? "light" : "dark";
         setTheme(theme);
         rememberTheme(theme);
+    };
+    darkModeToggle.addEventListener('click', toggleTheme);
+    darkModeToggle.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleTheme();
+        }
     });
 }
 

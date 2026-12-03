@@ -65,3 +65,9 @@ other = "Link to heading"
 
 [entry_toc]
 other = "Table of Contents"
+
+[toggle_colorscheme]
+other = "Toggle color scheme"
+
+[toggle_menu]
+other = "Toggle menu"

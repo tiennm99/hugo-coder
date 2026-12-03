@@ -9,6 +9,7 @@
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
         <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+        <span class="sr-only">{{ i18n "toggle_menu" | default "Toggle menu" }}</span>
       </label>
       <ul class="navigation-list">
         {{ $currentPage := . }}
